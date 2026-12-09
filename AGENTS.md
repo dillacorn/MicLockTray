@@ -7,7 +7,7 @@ Applies to the entire repository.
 - MicLockTray is a Windows .NET 8 / WinForms, x64, single-executable tray utility that enforces selected **microphone input** volumes through Windows Core Audio callbacks, including independent saved device locks and the legacy default-recording-device fallback. It is not an output-volume controller.
 - Preserve event-driven enforcement, pause/resume, selection of the current default capture endpoint, 1–100% target range, single-instance behavior where implemented, and per-user autorun controls. Do not add polling, a service, administrator requirements, telemetry, or unrequested third-party utilities.
 - `MicLockTray/Installer.cs` owns per-user startup registration; localization is embedded (see `MicLockTray/UiText.cs`). Preserve existing user settings and translation fallback when changing UI text.
-- `MicLockTray/MicLockTray.csproj` is the Windows build source. The `.github/workflows/build.yml` workflow checks a Release build and win-x64 self-contained single-file publish output; **a passing build is not a published GitHub Release**.
+- `MicLockTray/MicLockTray.csproj` is the Windows build source. The `.forgejo/workflows/validate.yml` workflow checks a Release build, regression tests and win-x64 self-contained single-file publish output; **a passing build is not a published GitHub Release**.
 
 ## User-facing release notes
 
@@ -36,3 +36,5 @@ Operate autonomously within the user's approved scope; do not add needless appro
 - Validate changes with `dotnet build MicLockTray/MicLockTray.csproj --configuration Release` and, for delivery changes, `dotnet publish MicLockTray/MicLockTray.csproj --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true`, when a suitable SDK/runner is available.
 - Distinguish source builds, CI artifacts, attached release executables, and published GitHub Releases. Do not upload or replace binaries, change a tag, or publish a release without authorization.
 - State plainly when a real Windows microphone/autorun runtime check has not been performed. Keep all behavior scoped to the current user rather than machine-wide registry or audio policies.
+
+Forgejo is the sole Actions platform. Retire all GitHub/Gitea workflows and automatic release bridges. Public release maintenance uses an explicitly authorized direct API or CLI operation. The native Windows CI runner must be non-elevated, use an isolated checkout and require an existing .NET 8 SDK; do not provision host software from a validation job. CI validates a temporary executable and its SHA-256; it does not publish or attach release assets.
